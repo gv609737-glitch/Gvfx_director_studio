@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b13">
+<title>GVFX — Cinematic Director Studio</title>
+<style>
+:root{--bg:#080a12;--panel:#111624;--panel2:#151d2d;--line:#29364b;--text:#edf3ff;--muted:#8c9ab2;--cyan:#67e6f5;--violet:#a58cff;--pink:#e18bff;--green:#8be0b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#1c2a49 0,transparent 35%),radial-gradient(ellipse at 95% 14%,#302047 0,transparent 29%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1500px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.15em}.logo{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:21px;box-shadow:0 0 24px #67e6f544}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--muted);font-size:11px}.hero{margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.2em}.hero h1{font-size:clamp(28px,4.5vw,48px);line-height:1.05;margin:8px 0;background:linear-gradient(95deg,#fff,#91eaff 52%,#c1a2ff);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:760px;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(390px,.95fr);gap:17px;align-items:start}.stack{display:grid;gap:16px}.panel{background:linear-gradient(145deg,#141c2bee,#0e1420f5);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 18px 50px #0004}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.head h2{font-size:13px;letter-spacing:.1em;margin:0}.num{font-size:10px;letter-spacing:.16em;color:var(--cyan)}.sub{font-size:11px;color:var(--muted);margin:-7px 0 14px}label{display:block;font-size:11px;font-weight:700;color:#b9c6da;margin-bottom:6px}input,textarea,select{width:100%;background:#090f19;border:1px solid #2a3a50;border-radius:9px;color:var(--text);padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #67e6f51b}textarea{min-height:105px;resize:vertical}textarea::placeholder,input::placeholder{color:#65748c}.field{margin-bottom:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{background:#0a111d;border:1px solid #34435a;color:#aebdd2;padding:7px 10px;border-radius:30px;font-size:11px}.chip.active{border-color:var(--cyan);color:var(--cyan);background:#14303b}.btn{border:0;border-radius:9px;padding:11px 14px;background:linear-gradient(100deg,var(--cyan),#a9baff);color:#07111a;font-weight:850;font-size:11px;letter-spacing:.04em}.btn.alt{background:#202b3e;color:#dbe7fa;border:1px solid #384961}.btn.ghost{background:transparent;border:1px solid var(--line);color:#c7d4e8}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.uploadgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.upload{border:1px dashed #43536c;background:#0b111c;border-radius:11px;padding:10px;min-height:104px;position:relative}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}.upload .upicon{font-size:20px;color:var(--cyan)}.upload strong{display:block;font-size:11px}.upload small{color:var(--muted);font-size:10px}.thumb{width:100%;height:95px;object-fit:cover;border-radius:7px;margin-top:7px;display:none}.lockrow{display:flex;align-items:center;gap:8px;background:#0b131f;border:1px solid #2b3a50;padding:9px 10px;border-radius:9px;margin:7px 0}.lockrow input{width:auto;accent-color:#67e6f5}.lockrow span{font-size:11px;color:#c4d1e4}.notice{font-size:10px;color:#91a0b8;line-height:1.5;margin-top:10px}.preview{aspect-ratio:16/9;background:linear-gradient(145deg,#17263a,#080d16);border:1px solid #34475f;border-radius:12px;overflow:hidden;position:relative}.preview svg{width:100%;height:100%;display:block}.pretag{position:absolute;top:10px;left:10px;background:#07121dd9;border:1px solid #47647a;color:#a9f0fa;padding:5px 8px;border-radius:20px;font-size:9px;letter-spacing:.12em}.prebottom{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-top:8px}.shotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.shot{background:#0a111c;border:1px solid #2b3a50;border-radius:9px;padding:9px;color:#b6c4d9;text-align:left}.shot strong{display:block;color:#edf4ff;font-size:11px}.shot small{font-size:9px;color:var(--muted)}.shot.active{border-color:var(--cyan);background:#142b36;box-shadow:inset 0 0 0 1px #67e6f52b}.shotlist{display:grid;gap:8px}.shotitem{display:grid;grid-template-columns:75px 1fr auto;gap:10px;align-items:center;background:#0b121e;border:1px solid #29384d;border-radius:10px;padding:8px}.shotthumb{height:48px;border-radius:6px;background:linear-gradient(135deg,#243b57,#111725);display:grid;place-items:center;color:var(--cyan);font-size:18px}.shotitem strong{font-size:11px;display:block}.shotitem small{font-size:10px;color:var(--muted)}.output{white-space:pre-wrap;background:#080e18;border:1px solid #2a3b52;border-radius:11px;padding:14px;min-height:200px;color:#dce9fb;font-size:12px;line-height:1.7}.outputhead{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}.good{color:var(--green);font-size:10px}.footer{text-align:center;color:#64738a;font-size:10px;margin:22px 0}.smallnote{color:var(--muted);font-size:10px}.tagrow{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:9px;color:#a8ddeb;border:1px solid #315266;border-radius:20px;padding:4px 7px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.rightcol{grid-row:auto}}@media(max-width:560px){.app{padding:14px 10px}.panel{padding:14px}.two{grid-template-columns:1fr}.shotgrid{grid-template-columns:repeat(2,1fr)}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">G</div><div>GVFX <span style="color:var(--cyan)">/</span> DIRECTOR STUDIO<small>CINEMATIC PROMPT & SHOT DESIGNER</small></div></div><div class="pill">OFFLINE PROMPT WORKSPACE · V1.0</div></header>
+<section class="hero"><div class="eyebrow">VISUAL STORYTELLING WORKFLOW</div><h1>Direct the scene.<br>Control every frame.</h1><p>Fikrini sinematik bir çekim planına dönüştür. Karakter, kıyafet, mekân ve props devamlılığını koru; kamera açılarını tasarla ve her plan için ayrı üretim promptu hazırla.</p></section>
+
+<div class="layout">
+<div class="stack">
+<section class="panel">
+<div class="head"><h2>01 / SCENE INPUT</h2><span class="num">IDEA → SCENE</span></div>
+<div class="field"><label>ANA FİKİR / MEVCUT PROMPT</label><textarea id="idea" placeholder="Örn: Gece yağmur altında eski bir İstanbul sokağında yürüyen, siyah deri ceketli bir adam. Uzakta bir araba farları yanık şekilde bekliyor."></textarea></div>
+<div class="two">
+<div class="field"><label>SAHNE DUYGUSU</label><select id="emotion"><option value="tense and suspenseful">Gerilimli / Suspenseful</option><option value="melancholic and introspective">Melankolik</option><option value="epic and powerful">Epik / Güçlü</option><option value="intimate and emotional">Samimi / Duygusal</option><option value="mysterious and unsettling">Gizemli</option><option value="dreamlike and surreal">Rüya gibi</option><option value="energetic and dynamic">Enerjik</option><option value="calm and contemplative">Sakin</option></select></div>
+<div class="field"><label>GÖRSEL DİL</label><select id="style"><option value="photorealistic cinematic live-action film">Photorealistic cinema</option><option value="high-end commercial cinematography">High-end commercial</option><option value="dark neo-noir cinematography">Dark neo-noir</option><option value="gritty documentary realism">Documentary realism</option><option value="grounded science-fiction film">Sci-fi realism</option><option value="high-end photoreal CGI">Photoreal CGI</option><option value="luxury fashion campaign">Fashion campaign</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label>MEKÂN TÜRÜ</label><select id="environment"><option>Preserve the location described in the original scene</option><option>Interior location</option><option>Exterior location</option><option>Urban street</option><option>Natural landscape</option><option>Industrial environment</option><option>Studio / controlled set</option></select></div>
+<div class="field"><label>LIGHTING</label><select id="lighting"><option value="motivated cinematic lighting with realistic shadow falloff">Motivated cinematic light</option><option value="soft natural daylight and gentle contrast">Soft natural daylight</option><option value="hard directional key light and deep shadows">Hard key light</option><option value="neon practical lighting with wet reflections">Neon practicals</option><option value="volumetric backlight, atmospheric haze and rim light">Volumetric / rim light</option><option value="warm golden-hour backlight">Golden hour</option><option value="overcast diffused light">Overcast</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label>COLOR GRADING</label><select id="grade"><option>restrained teal and warm amber film grade</option><option>cool desaturated blue-grey palette</option><option>warm nostalgic 35mm film palette</option><option>neutral naturalistic color science</option><option>deep blacks with subtle film grain</option><option>muted earthy cinematic palette</option></select></div>
+<div class="field"><label>ASPECT RATIO</label><select id="ratio"><option>2.39:1 anamorphic widescreen</option><option>16:9 widescreen</option><option>9:16 vertical</option><option>1:1 square</option></select></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="head"><h2>02 / CONTINUITY LOCK</h2><span class="num">KEEP IT CONSISTENT</span></div>
+<p class="sub">Referans görsellerini ekle. Bunlar prompta eşlik eden görsel referanslardır; bu yerel prototip görselleri AI modeline otomatik göndermez.</p>
+<div class="uploadgrid">
+<div class="upload"><div class="upicon">＋</div><strong>Character reference</strong><small>Yüz, saç, beden, karakter</small><input type="file" accept="image/*" data-preview="charImg"><img class="thumb" id="charImg"></div>
+<div class="upload"><div class="upicon">＋</div><strong>Wardrobe reference</strong><small>Kıyafet, renk, aksesuar</small><input type="file" accept="image/*" data-preview="wardImg"><img class="thumb" id="wardImg"></div>
+<div class="upload"><div class="upicon">＋</div><strong>Location reference</strong><small>Mekân, mimari, çevre</small><input type="file" accept="image/*" data-preview="locImg"><img class="thumb" id="locImg"></div>
+<div class="upload"><div class="upicon">＋</div><strong>Props reference</strong><small>Objeler, araçlar, detaylar</small><input type="file" accept="image/*" data-preview="propImg"><img class="thumb" id="propImg"></div>
+</div>
+<div class="two" style="margin-top:13px">
+<div class="field"><label>KARAKTER DETAYLARI</label><textarea id="character" placeholder="Örn: 30 yaşlarında erkek, kısa koyu saç, hafif sakal, belirgin yüz hatları..."></textarea></div>
+<div class="field"><label>KIYAFET / AKSESUAR</label><textarea id="wardrobe" placeholder="Örn: Siyah deri ceket, koyu gri tişört, siyah pantolon, gümüş saat..."></textarea></div>
+<div class="field"><label>MEKÂN DETAYLARI</label><textarea id="location" placeholder="Örn: Dar taş sokak, eski apartman cepheleri, ıslak asfalt..."></textarea></div>
+<div class="field"><label>PROPS / OBJE DETAYLARI</label><textarea id="props" placeholder="Örn: Kırmızı klasik otomobil, sağ elde metal çakmak..."></textarea></div>
+</div>
+<div class="lockrow"><input type="checkbox" id="lockFace" checked><span><b>Identity lock</b> — yüz, yaş, saç ve fiziksel görünüm değişmesin.</span></div>
+<div class="lockrow"><input type="checkbox" id="lockWard" checked><span><b>Wardrobe lock</b> — kıyafet, renk, aksesuar ve materyal değişmesin.</span></div>
+<div class="lockrow"><input type="checkbox" id="lockLoc" checked><span><b>Environment lock</b> — mekân, mimari, hava ve yerleşim korunsun.</span></div>
+<div class="lockrow"><input type="checkbox" id="lockProps" checked><span><b>Props lock</b> — objelerin türü, rengi, görünümü ve konumu korunsun.</span></div>
+<div class="notice">Continuity Lock, seçtiğin sabitleri her prompta açıkça yazar. Görsel üretim modelinin bunlara yüzde 100 uymasını garanti etmez; referans görsel ve aynı seed/reference özellikleriyle daha tutarlı sonuç alınır.</div>
+</section>
+
+<section class="panel">
+<div class="head"><h2>03 / CINEMATIC CONTROLS</h2><span class="num">CAMERA & MOOD</span></div>
+<div class="two">
+<div class="field"><label>LENS</label><select id="lens"><option>35mm anamorphic lens</option><option>18mm ultra-wide lens</option><option>24mm wide-angle lens</option><option>50mm spherical lens</option><option>85mm portrait lens</option><option>100mm macro lens</option><option>135mm telephoto lens</option></select></div>
+<div class="field"><label>DEPTH OF FIELD</label><select id="dof"><option>shallow depth of field with controlled focus</option><option>deep focus with detailed environment</option><option>moderate depth of field</option><option>extremely shallow macro focus</option></select></div>
+<div class="field"><label>CAMERA MOVEMENT</label><select id="movement"><option>slow controlled dolly-in</option><option>static locked-off camera</option><option>slow dolly-out</option><option>lateral tracking shot</option><option>subtle handheld movement</option><option>slow orbit around the subject</option><option>crane rising movement</option><option>smooth steadicam follow</option></select></div>
+<div class="field"><label>SHOT DURATION / VIDEO</label><select id="duration"><option>5-second shot</option><option>3-second shot</option><option>8-second shot</option><option>10-second shot</option><option>15-second shot</option><option>Still image / single frame</option></select></div>
+</div>
+<div class="field"><label>EXTRA ART DIRECTION / NOTLAR</label><input id="extra" placeholder="Örn: subtle film grain, realistic skin texture, fine rain droplets..."></div>
+</section>
+</div>
+
+<div class="stack rightcol">
+<section class="panel">
+<div class="head"><h2>04 / CAMERA PREVIS</h2><span class="num">SHOT COMPOSITION</span></div>
+<div class="preview"><svg viewBox="0 0 800 450" id="previs" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#253b58"/><stop offset="1" stop-color="#101724"/></linearGradient><radialGradient id="lamp"><stop stop-color="#70e8f5" stop-opacity=".5"/><stop offset="1" stop-color="#70e8f5" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="450" fill="url(#sky)"/><circle cx="580" cy="130" r="190" fill="url(#lamp)"/>
+<path d="M0 270L180 220V390H0M800 250L620 220V390H800" fill="#111a29" stroke="#40516a" stroke-width="3"/><path d="M0 450L400 285L800 450" fill="#0a101b"/><path d="M400 285V450M180 450L400 285L620 450" stroke="#30435d" stroke-width="2" fill="none"/>
+<g opacity=".3" stroke="#8ce9f5" stroke-width="2"><path d="M30 70H770M30 225H770M400 20V430"/></g>
+<g id="actor"><ellipse cx="400" cy="348" rx="74" ry="15" fill="#03060b"/><path d="M354 337Q340 278 366 240Q400 208 434 240Q460 280 446 337Z" fill="#090f1b" stroke="#8bdde9" stroke-width="3"/><circle cx="400" cy="216" r="30" fill="#0a111c" stroke="#8bdde9" stroke-width="3"/><path d="M378 198L379 174L395 190M405 190L423 174L422 199" stroke="#8bdde9" stroke-width="3" fill="#0a111c"/><path d="M380 260L344 315M420 260L456 315" stroke="#8bdde9" stroke-width="10" stroke-linecap="round"/></g>
+<g id="foreground" opacity="0"><path d="M0 180Q100 100 180 220L160 450H0Z" fill="#050911"/><path d="M800 180Q700 100 620 220L640 450H800Z" fill="#050911"/></g>
+<rect id="frame" x="190" y="55" width="420" height="340" rx="2" fill="none" stroke="#b69cff" stroke-width="3" stroke-dasharray="11 8"/>
+<text x="22" y="425" fill="#a9bdd4" font-size="12" letter-spacing="3">GVFX · CAMERA VIEWFINDER</text>
+</svg><div class="pretag" id="previewTag">EYE LEVEL / MEDIUM</div></div>
+<div class="prebottom"><span id="previewDesc">Göz hizası — doğal ve dengeli perspektif.</span><span id="previewLens">35mm</span></div>
+<div class="shotgrid" id="shotGrid">
+<button class="shot active" data-shot="eye"><strong>Eye Level</strong><small>Göz hizası</small></button>
+<button class="shot" data-shot="low"><strong>Low Angle</strong><small>Alçak açı / güçlü</small></button>
+<button class="shot" data-shot="high"><strong>High Angle</strong><small>Yüksek açı</small></button>
+<button class="shot" data-shot="wide"><strong>Wide Shot</strong><small>Geniş plan</small></button>
+<button class="shot" data-shot="close"><strong>Close-up</strong><small>Yakın plan</small></button>
+<button class="shot" data-shot="over"><strong>Over-the-Shoulder</strong><small>Omuz üstü</small></button>
+<button class="shot" data-shot="profile"><strong>Profile</strong><small>Yan profil</small></button>
+<button class="shot" data-shot="top"><strong>Top Shot</strong><small>Tepeden</small></button>
+<button class="shot" data-shot="pov"><strong>POV</strong><small>Karakter bakışı</small></button>
+</div>
+<p class="notice">Ön izleme şematik viewfinder çizimidir; gerçek 3D model veya fotoğraf üretimi değildir. Kadraj rehberi olarak kullanılır.</p>
+</section>
+
+<section class="panel">
+<div class="head"><h2>05 / SHOT LIST</h2><span class="num">MULTI-ANGLE OPTIONS</span></div>
+<p class="sub">Aynı sahnenin devamlılık kurallarını koruyan farklı kamera planları.</p>
+<div class="field"><label>OLUŞTURULACAK ALTERNATİF SAYISI</label><select id="shotCount"><option value="5">5 farklı çekim</option><option value="6">6 farklı çekim</option><option value="9">9 farklı çekim</option></select></div>
+<div class="actions"><button class="btn" id="makeShots">✦ SHOT LIST OLUŞTUR</button></div>
+<div class="shotlist" id="shotList" style="margin-top:12px"><div class="smallnote">Önce sahne fikrini yaz, ardından shot list oluştur.</div></div>
+</section>
+
+<section class="panel">
+<div class="head"><h2>06 / ENHANCED PROMPT</h2><span class="num">FINAL OUTPUT</span></div>
+<div class="tagrow"><span class="tag">CHARACTER CONSISTENCY</span><span class="tag">CINEMATIC LIGHT</span><span class="tag">CAMERA LANGUAGE</span></div>
+<div class="outputhead"><label style="margin:0">ENGLISH GENERATION PROMPT</label><span class="good" id="status">READY</span></div>
+<div class="output" id="output">Sahne fikrini yaz ve kamera açını seç. Ardından “PROMPT'U GELİŞTİR” butonuna bas.</div>
+<div class="actions"><button class="btn" id="enhance">✦ PROMPT'U GELİŞTİR</button><button class="btn alt" id="copy">COPY PROMPT</button><button class="btn ghost" id="download">TXT İNDİR</button></div>
+<p class="notice">Bu sürüm API kullanmadan çalışır. Girilen bilgileri sinematografik prompt şablonlarıyla düzenler; gerçek bir dil modeli gibi anlam çıkarımı yapmaz. Görseller cihazında ön izlenir, bir sunucuya yüklenmez.</p>
+</section>
+</div>
+</div>
+<div class="footer">GVFX DIRECTOR STUDIO · LOCAL PROTOTYPE · NO API REQUIRED</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let currentShot='eye', currentPrompt='';
+const shots={
+eye:{title:'Eye Level · Medium Shot',short:'EYE LEVEL / MEDIUM',desc:'Göz hizası — doğal ve dengeli perspektif.',line:'eye-level medium shot, camera positioned at the subject’s eye line',rect:[190,55,420,340],scale:1,fy:0},
+low:{title:'Low Angle · Hero Shot',short:'LOW ANGLE / HERO',desc:'Alçak açı — karakteri güçlü ve heybetli gösterir.',line:'dramatic low-angle hero shot, camera looking upward toward the subject',rect:[150,30,500,370],scale:1.14,fy:12},
+high:{title:'High Angle · Looking Down',short:'HIGH ANGLE / DOWN',desc:'Yüksek açı — karakteri daha küçük ve savunmasız hissettirir.',line:'high-angle shot looking down toward the subject',rect:[235,90,330,270],scale:.88,fy:10},
+wide:{title:'Wide Shot · Establishing',short:'WIDE / ESTABLISHING',desc:'Geniş plan — mekânı ve karakterin çevreyle ilişkisini gösterir.',line:'wide establishing shot, subject framed within the environment',rect:[65,35,670,370],scale:.62,fy:0},
+close:{title:'Close-up · Detail',short:'CLOSE-UP / DETAIL',desc:'Yakın plan — yüz ifadesi ve küçük detaylara odaklanır.',line:'tight cinematic close-up, intimate facial detail, shallow depth of field',rect:[285,35,230,375],scale:1.75,fy:-22},
+over:{title:'Over-the-Shoulder',short:'OVER THE SHOULDER',desc:'Omuz üstü — ön plandaki karakterle derinlik kurar.',line:'over-the-shoulder composition, foreground shoulder framing the subject',rect:[190,50,430,350],scale:1,fy:0,fg:1},
+profile:{title:'Profile · Side View',short:'PROFILE / SIDE VIEW',desc:'Yan profil — silüet ve yüz hattını vurgular.',line:'cinematic side-profile shot, subject facing across the frame',rect:[170,65,460,320],scale:1,fy:0},
+top:{title:'Top Shot · Overhead',short:'TOP SHOT / OVERHEAD',desc:'Tam tepeden — grafik kompozisyon ve mekânsal düzen.',line:'top-down overhead shot, camera directly above the scene',rect:[130,35,540,380],scale:.7,fy:0},
+pov:{title:'POV · Subjective View',short:'POV / SUBJECTIVE',desc:'Karakterin gözünden — izleyiciyi sahnenin içine alır.',line:'first-person point-of-view shot from the character’s perspective',rect:[70,35,660,380],scale:.5,fy:0}
+};
+function updatePreview(){
+ const s=shots[currentShot];$('previewTag').textContent=s.short;$('previewDesc').textContent=s.desc;$('previewLens').textContent=$('lens').value.split(' ')[0];
+ const r=s.rect;$('frame').setAttribute('x',r[0]);$('frame').setAttribute('y',r[1]);$('frame').setAttribute('width',r[2]);$('frame').setAttribute('height',r[3]);
+ $('actor').setAttribute('transform',`translate(400 ${225+s.fy}) scale(${s.scale}) translate(-400 -225)`);
+ $('foreground').setAttribute('opacity',s.fg?'.8':'0');
+ document.querySelectorAll('.shot').forEach(b=>b.classList.toggle('active',b.dataset.shot===currentShot));
+}
+function val(id){return $(id).value.trim()}
+function continuity(){
+ let c=[];
+ if($('lockFace').checked)c.push('CHARACTER IDENTITY LOCK: preserve exactly the same face, facial structure, age, skin details, hairstyle, hair color, body proportions and identity as the supplied character reference. Do not redesign or replace the character.');
+ if($('lockWard').checked)c.push('WARDROBE LOCK: preserve the exact same clothing items, garment cut, materials, colors, shoes, jewelry and accessories. No wardrobe changes, no added or removed accessories.');
+ if($('lockLoc').checked)c.push('ENVIRONMENT LOCK: preserve the same location, architecture, layout, background elements, weather conditions and spatial geography. Do not relocate or redesign the setting.');
+ if($('lockProps').checked)c.push('PROP CONTINUITY LOCK: preserve the exact same props, object design, colors, materials, scale and established positions. Do not add, remove or transform props.');
+ return c.join(' ');
+}
+function buildPrompt(shotKey=currentShot){
+ const s=shots[shotKey], idea=val('idea');
+ if(!idea)return '';
+ const parts=[];
+ parts.push('CINEMATIC SCENE: '+idea);
+ if(val('character'))parts.push('CHARACTER DESCRIPTION: '+val('character'));
+ if(val('wardrobe'))parts.push('WARDROBE AND ACCESSORIES: '+val('wardrobe'));
+ if(val('location'))parts.push('LOCATION DETAILS: '+val('location'));
+ if(val('props'))parts.push('PROPS AND OBJECTS: '+val('props'));
+ parts.push('EMOTIONAL DIRECTION: '+$('emotion').value+'.');
+ parts.push('VISUAL STYLE: '+$('style').value+'.');
+ parts.push('ENVIRONMENT: '+$('environment').value+'.');
+ parts.push('CAMERA AND COMPOSITION: '+s.line+', '+$('lens').value+', '+$('dof').value+'.');
+ parts.push('CAMERA MOVEMENT: '+$('movement').value+'.');
+ parts.push('LIGHTING: '+$('lighting').value+'.');
+ parts.push('COLOR SCIENCE: '+$('grade').value+'.');
+ if(val('extra'))parts.push('ADDITIONAL ART DIRECTION: '+val('extra')+'.');
+ if($('duration').value!=='Still image / single frame')parts.push('TEMPORAL DIRECTION: '+$('duration').value+'. Keep the action physically coherent and continuous, with natural motion and no abrupt changes.');
+ parts.push('FORMAT: '+$('ratio').value+'.');
+ const lock=continuity();if(lock)parts.push('STRICT CONTINUITY REQUIREMENTS: '+lock);
+ parts.push('IMAGE QUALITY: photorealistic detail, physically plausible materials, natural anatomy, realistic skin texture, coherent perspective, controlled highlights, nuanced shadows, cinematic contrast, carefully composed frame. Avoid artificial plastic textures, distorted anatomy, inconsistent details, random text, logos and visual artifacts.');
+ return parts.join('\n\n');
+}
+function showPrompt(p){currentPrompt=p;$('output').textContent=p||'Önce ana sahne fikrini yaz.';$('status').textContent=p?'PROMPT READY':'WAITING FOR INPUT';}
+$('shotGrid').addEventListener('click',e=>{let b=e.target.closest('[data-shot]');if(!b)return;currentShot=b.dataset.shot;updatePreview();if(val('idea'))showPrompt(buildPrompt());});
+$('lens').addEventListener('change',()=>{updatePreview();if(val('idea'))showPrompt(buildPrompt());});
+$('enhance').addEventListener('click',()=>{let p=buildPrompt();if(!p){$('idea').focus();$('status').textContent='ADD A SCENE IDEA';return;}showPrompt(p);});
+$('copy').addEventListener('click',async()=>{if(!currentPrompt)return;try{await navigator.clipboard.writeText(currentPrompt);$('status').textContent='COPIED ✓';}catch(e){$('status').textContent='SELECT AND COPY';}});
+$('download').addEventListener('click',()=>{if(!currentPrompt)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([currentPrompt],{type:'text/plain'}));a.download='gvfx-cinematic-prompt.txt';a.click();URL.revokeObjectURL(a.href);});
+document.querySelectorAll('.upload input').forEach(inp=>inp.addEventListener('change',()=>{let f=inp.files[0];if(!f)return;let img=$(inp.dataset.preview);img.src=URL.createObjectURL(f);img.style.display='block';inp.parentElement.querySelector('.upicon').textContent='✓';inp.parentElement.querySelector('small').textContent=f.name;}));
+const shotOrder=['eye','low','high','wide','close','over','profile','top','pov'];
+$('makeShots').addEventListener('click',()=>{
+ if(!val('idea')){$('idea').focus();return;}
+ let n=Number(val('shotCount')),chosen=shotOrder.slice(0,n),list=$('shotList');list.innerHTML='';
+ chosen.forEach((key,i)=>{let s=shots[key],row=document.createElement('div');row.className='shotitem';
+ row.innerHTML=`<div class="shotthumb">${String(i+1).padStart(2,'0')}</div><div><strong>${s.title}</strong><small>${s.desc}</small></div><button class="btn alt" style="padding:8px 9px">OPEN</button>`;
+ row.querySelector('button').addEventListener('click',()=>{currentShot=key;updatePreview();showPrompt(buildPrompt(key));$('output').scrollIntoView({behavior:'smooth',block:'center'});});
+ list.appendChild(row);
+ });
+});
+updatePreview();
+</script>
+</body></html>
